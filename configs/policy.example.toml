@@ -1,0 +1,61 @@
+version = 1
+
+[defaults]
+hitl_timeout_sec = 60
+max_write_ops_per_min = 45
+auto_lock_on_l3_strikes = 3
+enforce_background_only = true
+
+[shell]
+deny_patterns = [
+  '(^|\s)rm\s+-[a-z]*r[a-z]*f\s+(/|~|\$HOME|\*)',
+  '(^|\s)(mkfs|fdisk|diskpart|format\s+[a-z]:)',
+  '(^|\s)(shutdown|reboot|poweroff|halt)(\s|$)',
+  '(curl|wget)[^|]*\|\s*(sh|bash|zsh|pwsh|powershell)',
+  '(^|\s)(chmod\s+777|visudo|passwd|useradd|net\s+user)',
+  '(authorized_keys|/etc/sudoers|id_rsa|id_ed25519)'
+]
+
+hitl_patterns = [
+  '(^|\s)(rm|del|erase|Remove-Item)\s+',
+  '(^|\s)(kill|pkill|taskkill|Stop-Process)\s+',
+  '(^|\s)git\s+push\s+.*(--force|-f)',
+  '(^|\s)(apt|yum|dnf|brew|winget|choco|pip|conda)\s+(install|uninstall|remove)',
+  '(^|\s)(systemctl|sc)\s+(stop|restart|disable)'
+]
+
+[gui]
+protected_processes = [
+  "omni-node.exe",
+  "omni-hub.exe",
+  "antigravity.exe",
+  "1password.exe",
+  "keepass.exe",
+  "bitwarden.exe"
+]
+
+sensitive_window_titles = [
+  "密码", "Password", "Keychain", "Bitwarden", "1Password",
+  "支付宝", "微信支付", "网银", "付款", "Checkout",
+  "用户账户控制", "Windows 安全中心", "环境变量", "注册表编辑器"
+]
+
+[file]
+deny_paths = [
+  "**/.ssh/**",
+  "**/.aws/**",
+  "**/.gnupg/**",
+  "**/.env",
+  "**/AppData/Local/Google/Chrome/User Data/**/Login Data*",
+  "C:/Windows/System32/**",
+  "/etc/shadow",
+  "/etc/sudoers*"
+]
+max_single_file_mb = 512
+
+[node_overrides."lab-linux-gpu"]
+allowed_workdirs = ["/data/work", "/home/yangdw/projects"]
+require_hitl_outside_workdirs = true
+
+[node_overrides."dorm-win-main"]
+read_only_mode = false

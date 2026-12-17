@@ -1,0 +1,6 @@
+[project]
+name = "omni-remote-windows-gui-bridge"
+version = "0.1.0"
+description = "Thin Windows Named Pipe / TCP bridge mounting omni-desktop-mcp for omni-remote-mcp"
+requires-python = ">=3.11"
+dependencies = []

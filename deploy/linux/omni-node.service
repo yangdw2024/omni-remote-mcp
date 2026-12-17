@@ -1,0 +1,14 @@
+[Unit]
+Description=Omni Remote MCP Headless Node Agent
+After=network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/omni-node --node-id %H --hub-url ws://100.64.0.1:7890/ws/node --token ${OMNI_TOKEN} --tags server,linux,gpu
+Restart=always
+RestartSec=5
+EnvironmentFile=-/etc/omni-remote/node.env
+
+[Install]
+WantedBy=multi-user.target

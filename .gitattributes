@@ -1,0 +1,9 @@
+# Normalize line endings across Windows/Linux
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# GitHub language stats hygiene
+adapters/** linguist-vendored
+deploy/** linguist-vendored
