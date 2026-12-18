@@ -61,7 +61,9 @@ fn resolve_auth(args: &Args) -> Result<AuthConfig> {
     if let Some(ref admin) = args.admin_token {
         let admin_trimmed = admin.trim().to_string();
         if admin_trimmed.is_empty() {
-            return Err(anyhow!("--admin-token / OMNI_ADMIN_TOKEN must not be empty"));
+            return Err(anyhow!(
+                "--admin-token / OMNI_ADMIN_TOKEN must not be empty"
+            ));
         }
         let node_token = args
             .node_token

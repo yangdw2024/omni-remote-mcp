@@ -227,8 +227,8 @@ async fn e2e_l2_hitl_approve_and_fail_closed_timeout() {
 
 #[test]
 fn policy_example_toml_parses_and_enforces_shell_rules() {
-    let policy_path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("../../configs/policy.example.toml");
+    let policy_path =
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../configs/policy.example.toml");
     let engine = PolicyEngine::from_file(&policy_path).unwrap();
 
     let deny_decision = engine.evaluate(

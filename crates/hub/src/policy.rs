@@ -436,11 +436,7 @@ impl PolicyEngine {
                     if ov.require_hitl_outside_workdirs && !ov.allowed_workdirs.is_empty() {
                         for key in ["src_path", "dst_path"] {
                             if let Some(p) = params.get(key).and_then(|v| v.as_str()) {
-                                if !ov
-                                    .allowed_workdirs
-                                    .iter()
-                                    .any(|w| path_is_within_dir(p, w))
-                                {
+                                if !ov.allowed_workdirs.iter().any(|w| path_is_within_dir(p, w)) {
                                     return PolicyDecision {
                                         risk: RiskLevel::L2Hitl,
                                         matched_rule: format!(
